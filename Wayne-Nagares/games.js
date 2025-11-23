@@ -1,15 +1,15 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Mobile menu handling
+
     const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
     const mainNav = document.querySelector('.main-nav') || document.querySelector('.navigation');
     const headerEl = document.querySelector('.main-header');
 
     mobileMenuToggle?.addEventListener('click', () => {
-        // toggle a class so CSS controls visibility and transitions
+        
         headerEl?.classList.toggle('nav-open');
     });
 
-    // Newly Released Games Carousel
+    
     const slides = document.querySelectorAll('.slide');
     const indicators = document.querySelectorAll('.indicator');
     const carouselSlider = document.querySelector('.carousel-slider');
@@ -18,11 +18,11 @@ document.addEventListener('DOMContentLoaded', function() {
     let isPaused = false;
 
     function showSlide(index) {
-        // Remove active class from all slides and indicators
+        
         slides.forEach(slide => slide.classList.remove('active'));
         indicators.forEach(indicator => indicator.classList.remove('active'));
 
-        // Add active class to current slide and indicator
+        
         if (slides[index]) {
             slides[index].classList.add('active');
             indicators[index].classList.add('active');
@@ -37,10 +37,10 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function startAutoSlide() {
-        // Clear any existing interval first
+        
         stopAutoSlide();
-        // Start fresh interval
-        autoSlideInterval = setInterval(nextSlide, 5000); // 5 seconds
+        
+        autoSlideInterval = setInterval(nextSlide, 5000); 
     }
 
     function stopAutoSlide() {
@@ -50,16 +50,16 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // Manual navigation via indicators
+  
     indicators.forEach((indicator, index) => {
         indicator.addEventListener('click', () => {
             showSlide(index);
-            // Restart the timer from this point
+            
             startAutoSlide();
         });
     });
 
-    // Pause on hover
+  
     if (carouselSlider) {
         carouselSlider.addEventListener('mouseenter', () => {
             isPaused = true;
@@ -71,12 +71,12 @@ document.addEventListener('DOMContentLoaded', function() {
             startAutoSlide();
         });
 
-        // Initialize: show first slide and start auto-sliding
+        
         showSlide(0);
         startAutoSlide();
     }
 
-    // Sale games slider
+    
     let isAnimating = false;
     const slide = document.getElementById('slide');
     const next = document.getElementById('next');
@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const lists = document.querySelectorAll('.item');
         if (lists.length < 2) return;
 
-        const duration = 500; // Animation duration in milliseconds
+        const duration = 500; 
 
         if (direction === 'next') {
             const firstItem = lists[0];
@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', function() {
             lastItem.style.opacity = '0';
             slide.prepend(lastItem);
 
-            // Force reflow
+            
             lastItem.offsetHeight;
 
             lastItem.style.transition = `opacity ${duration}ms ease-in`;
@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', function() {
     next.onclick = () => animateSlide('next');
     prev.onclick = () => animateSlide('prev');
 
-    // Add keyboard navigation
+  
     document.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight') {
             animateSlide('next');
@@ -132,7 +132,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Add touch support
     let touchStartX = 0;
     let touchEndX = 0;
 
@@ -149,7 +148,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // ==================== GAME LIBRARY FILTER SYSTEM ====================
+  
     const gameSearch = document.getElementById('gameSearch');
     const gameCards = document.querySelectorAll('.game-card-wrapper');
     const genreButtons = document.querySelectorAll('[data-genre]');
@@ -160,18 +159,18 @@ document.addEventListener('DOMContentLoaded', function() {
     let activeGenre = 'all';
     let activeConsole = 'all';
 
-    // Search functionality
+   
     gameSearch?.addEventListener('input', (e) => {
         const searchTerm = e.target.value.toLowerCase();
         filterGames(searchTerm, activeGenre, activeConsole);
     });
 
-    // Genre filter
+    
     genreButtons.forEach(button => {
         button.addEventListener('click', () => {
-            // Remove active class from all genre buttons
+            
             genreButtons.forEach(btn => btn.classList.remove('active'));
-            // Add active class to clicked button
+      
             button.classList.add('active');
             
             activeGenre = button.dataset.genre;
@@ -180,12 +179,12 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Console filter
+    
     consoleButtons.forEach(button => {
         button.addEventListener('click', () => {
-            // Remove active class from all console buttons
+            
             consoleButtons.forEach(btn => btn.classList.remove('active'));
-            // Add active class to clicked button
+           
             button.classList.add('active');
             
             activeConsole = button.dataset.console;
@@ -194,12 +193,12 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Clear filters
+   
     clearFiltersBtn?.addEventListener('click', () => {
-        // Reset search
+        
         if (gameSearch) gameSearch.value = '';
         
-        // Reset genre to "All Genres"
+       
         genreButtons.forEach(btn => {
             if (btn.dataset.genre === 'all') {
                 btn.classList.add('active');
@@ -208,7 +207,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
         
-        // Reset console to "All Consoles"
+        
         consoleButtons.forEach(btn => {
             if (btn.dataset.console === 'all') {
                 btn.classList.add('active');
@@ -222,7 +221,7 @@ document.addEventListener('DOMContentLoaded', function() {
         filterGames('', 'all', 'all');
     });
 
-    // Main filter function
+    
     function filterGames(searchTerm, genre, console) {
         let visibleCount = 0;
 
@@ -231,16 +230,16 @@ document.addEventListener('DOMContentLoaded', function() {
             const gameGenres = card.dataset.genre.split(' ');
             const gameConsoles = card.dataset.console.split(' ');
 
-            // Check search match
+            
             const matchesSearch = searchTerm === '' || gameName.includes(searchTerm);
 
-            // Check genre match
+            
             const matchesGenre = genre === 'all' || gameGenres.includes(genre);
 
-            // Check console match
+            
             const matchesConsole = console === 'all' || gameConsoles.includes(console);
 
-            // Show/hide card based on all filters
+           
             if (matchesSearch && matchesGenre && matchesConsole) {
                 card.style.display = 'block';
                 visibleCount++;
@@ -249,7 +248,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
-        // Show/hide "no results" message
+        
         if (noResults) {
             noResults.style.display = visibleCount === 0 ? 'block' : 'none';
         }

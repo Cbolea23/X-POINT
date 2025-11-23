@@ -5,40 +5,33 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>X-Point Games</title>
-    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="games.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
 </head>
 <body>
-    <!-- Navigation Section (replaced with consoles-style header) -->
     <header class="main-header header">
         <div class="header-content">
             <div class="brand logo">X-POINT</div>
 
-            <!-- keep both class names so existing JS/CSS continue to work -->
             <nav class="main-nav navigation">
-                <a href="index.html">Home</a>
-                <a href="consoles.html">Consoles</a>
+                <a href="../Christian-Louis-Bolea/index.html">Home</a>
+                <a href="../Christian-Louis-Bolea/consoles.html">Consoles</a>
                 <a href="games.html" class="active">Games</a>
                 <a href="accessories.html">Accessories</a>
             </nav>
 
-            <!-- mobile toggle (games.js expects .mobile-menu-toggle) -->
             <button class="mobile-menu-toggle" aria-label="Open menu">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
     </header>
 
-    <!-- Hero Section with Newly Released Games Carousel -->
     <section class="hero-section">
         <div class="hero-container">
             <h2>Newly Released Games</h2>
             
-            <!-- Background plate -->
             <div class="carousel-plate">
-                <!-- Foreground slider box -->
                 <div class="carousel-slider">
                     <div class="slides-container">
                         <div class="slide active">
@@ -78,7 +71,6 @@
                         </div>
                     </div>
                     
-                    <!-- Radio button indicators -->
                     <div class="carousel-indicators">
                         <span class="indicator active" data-slide="0"></span>
                         <span class="indicator" data-slide="1"></span>
@@ -91,7 +83,6 @@
         </div>
     </section>
 
-    <!-- Sale Games Slider Section -->
     <section class="sale-games">
         <h2>Featured Sales</h2>
         <div class="slider-container">
@@ -152,7 +143,6 @@
         </div>
     </section>
 
-    <!-- Old Games for Oldies Section -->
     <section class="old-games">
         <div class="old-games-container">
             <div class="old-games-description">
@@ -200,15 +190,14 @@
         </div>
     </section>
 
-    <!-- Game Library Section with Bootstrap -->
-    <section class="game-library py-5">
+    <section class="game-library">
         <div class="container-fluid">
             <h2 class="text-center mb-5 library-title">X-POINT Game Library</h2>
             <div class="row">
-                <!-- Left Sidebar with Search & Filters -->
+                
                 <div class="col-lg-3 col-md-4">
                     <div class="filter-sidebar">
-                        <!-- Search Bar -->
+                        
                         <div class="search-box mb-4">
                             <div class="input-group">
                                 <input type="text" class="form-control" id="gameSearch" placeholder="Search games...">
@@ -218,7 +207,7 @@
                             </div>
                         </div>
 
-                        <!-- Genre Filter -->
+                        
                         <div class="filter-group mb-4">
                             <button class="btn btn-filter w-100 d-flex justify-content-between align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#genreCollapse">
                                 <span><i class="fas fa-gamepad me-2"></i>Genre</span>
@@ -237,7 +226,7 @@
                             </div>
                         </div>
 
-                        <!-- Console Filter -->
+                        
                         <div class="filter-group mb-4">
                             <button class="btn btn-filter w-100 d-flex justify-content-between align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#consoleCollapse">
                                 <span><i class="fas fa-tv me-2"></i>Console</span>
@@ -257,17 +246,17 @@
                             </div>
                         </div>
 
-                        <!-- Clear Filters -->
+                        
                         <button class="btn btn-clear-filters w-100" id="clearFilters">
                             <i class="fas fa-redo me-2"></i>Clear All Filters
                         </button>
                     </div>
                 </div>
 
-                <!-- Right Grid with Games -->
+                
                 <div class="col-lg-9 col-md-8">
                     <div class="row g-4" id="gameGrid">
-                        <!-- GTA VI -->
+                        
                         <div class="col-lg-4 col-md-6 game-card-wrapper" data-genre="action open-world" data-console="ps5 xbox pc" data-name="Grand Theft Auto VI">
                             <div class="card game-card h-100">
                                 <img src="game-assets/GTA 6 Wall.jpg" class="card-img-top" alt="GTA VI">
@@ -290,7 +279,7 @@
                             </div>
                         </div>
 
-                        <!-- Call of Duty Black Ops 7 -->
+                        
                         <div class="col-lg-4 col-md-6 game-card-wrapper" data-genre="shooter action" data-console="ps5 xbox pc" data-name="Call of Duty: Black Ops 7">
                             <div class="card game-card h-100">
                                 <img src="game-assets/Call of Duty Black Ops 7 (Wall).jpg" class="card-img-top" alt="CoD Black Ops 7">
@@ -313,7 +302,7 @@
                             </div>
                         </div>
 
-                        <!-- Battlefield 6 -->
+                        
                         <div class="col-lg-4 col-md-6 game-card-wrapper" data-genre="shooter action" data-console="ps5 xbox pc" data-name="Battlefield 6">
                             <div class="card game-card h-100">
                                 <img src="game-assets/Battlefield 6 (Wall).jpg" class="card-img-top" alt="Battlefield 6">
@@ -336,7 +325,7 @@
                             </div>
                         </div>
 
-                        <!-- Where Winds Meet -->
+                        
                         <div class="col-lg-4 col-md-6 game-card-wrapper" data-genre="action rpg open-world" data-console="ps5 pc" data-name="Where Winds Meet">
                             <div class="card game-card h-100">
                                 <img src="game-assets/Where Winds Meet (Wall).jpg" class="card-img-top" alt="Where Winds Meet">
@@ -360,7 +349,7 @@
                             </div>
                         </div>
 
-                        <!-- Arc Raiders -->
+                        
                         <div class="col-lg-4 col-md-6 game-card-wrapper" data-genre="shooter action" data-console="ps5 xbox pc" data-name="Arc Raiders">
                             <div class="card game-card h-100">
                                 <img src="game-assets/Arc Raiders (Wall).jpg" class="card-img-top" alt="Arc Raiders">
@@ -383,7 +372,7 @@
                             </div>
                         </div>
 
-                        <!-- Elden Ring Nightreign -->
+                        
                         <div class="col-lg-4 col-md-6 game-card-wrapper" data-genre="action rpg" data-console="ps5 ps4 xbox pc" data-name="Elden Ring: Nightreign">
                             <div class="card game-card h-100">
                                 <img src="game-assets/Elden Ring Nightreign (Poster).jpg" class="card-img-top" alt="Elden Ring Nightreign">
@@ -406,7 +395,7 @@
                             </div>
                         </div>
 
-                        <!-- God of War Ragnarok -->
+                        
                         <div class="col-lg-4 col-md-6 game-card-wrapper" data-genre="action adventure" data-console="ps5 ps4" data-name="God of War Ragnarök">
                             <div class="card game-card h-100">
                                 <img src="game-assets/God of War Ragnarok (Poster).jpg" class="card-img-top" alt="God of War Ragnarok">
@@ -429,7 +418,7 @@
                             </div>
                         </div>
 
-                        <!-- Red Dead Redemption -->
+                        
                         <div class="col-lg-4 col-md-6 game-card-wrapper" data-genre="action open-world" data-console="ps4 xbox pc" data-name="Red Dead Redemption">
                             <div class="card game-card h-100">
                                 <img src="game-assets/RDR Poster.jpg" class="card-img-top" alt="Red Dead Redemption">
@@ -452,7 +441,7 @@
                             </div>
                         </div>
 
-                        <!-- Red Dead Redemption 2 -->
+                        
                         <div class="col-lg-4 col-md-6 game-card-wrapper" data-genre="action open-world" data-console="ps5 ps4 xbox pc" data-name="Red Dead Redemption 2">
                             <div class="card game-card h-100">
                                 <img src="game-assets/RDR2 Poster.png" class="card-img-top" alt="Red Dead Redemption 2">
@@ -475,7 +464,7 @@
                             </div>
                         </div>
 
-                        <!-- Final Fantasy XVI -->
+                        
                         <div class="col-lg-4 col-md-6 game-card-wrapper" data-genre="action rpg" data-console="ps5 pc" data-name="Final Fantasy XVI">
                             <div class="card game-card h-100">
                                 <img src="game-assets/Final Fantasy 16 (Poster).jpg" class="card-img-top" alt="Final Fantasy XVI">
@@ -498,7 +487,7 @@
                             </div>
                         </div>
 
-                        <!-- Stellar Blade -->
+                        
                         <div class="col-lg-4 col-md-6 game-card-wrapper" data-genre="action" data-console="ps5" data-name="Stellar Blade">
                             <div class="card game-card h-100">
                                 <img src="game-assets/Stellar Blade (Poster).jpg" class="card-img-top" alt="Stellar Blade">
@@ -520,7 +509,7 @@
                             </div>
                         </div>
 
-                        <!-- Tekken 3 -->
+                        
                         <div class="col-lg-4 col-md-6 game-card-wrapper" data-genre="fighting" data-console="ps1" data-name="Tekken 3">
                             <div class="card game-card h-100">
                                 <img src="game-assets/Tekken 3 (PS1).jpg" class="card-img-top" alt="Tekken 3">
@@ -542,7 +531,7 @@
                             </div>
                         </div>
 
-                        <!-- Metal Gear Solid 3 -->
+                        
                         <div class="col-lg-4 col-md-6 game-card-wrapper" data-genre="action adventure" data-console="ps2" data-name="Metal Gear Solid 3: Snake Eater">
                             <div class="card game-card h-100">
                                 <img src="game-assets/Metal Gear Solid 3 Snake Eater (PS2).jpg" class="card-img-top" alt="Metal Gear Solid 3">
@@ -565,7 +554,7 @@
                             </div>
                         </div>
 
-                        <!-- The Last of Us -->
+                        
                         <div class="col-lg-4 col-md-6 game-card-wrapper" data-genre="action adventure" data-console="ps3 ps4" data-name="The Last of Us">
                             <div class="card game-card h-100">
                                 <img src="game-assets/The Last of Us (PS3).jpg" class="card-img-top" alt="The Last of Us">
@@ -588,7 +577,7 @@
                             </div>
                         </div>
 
-                        <!-- Final Fantasy VII -->
+                        
                         <div class="col-lg-4 col-md-6 game-card-wrapper" data-genre="rpg" data-console="ps1" data-name="Final Fantasy VII">
                             <div class="card game-card h-100">
                                 <img src="game-assets/FF7 (PS1).jpg" class="card-img-top" alt="Final Fantasy VII">
@@ -610,7 +599,7 @@
                             </div>
                         </div>
 
-                        <!-- GTA San Andreas -->
+                        
                         <div class="col-lg-4 col-md-6 game-card-wrapper" data-genre="action open-world" data-console="ps2" data-name="Grand Theft Auto: San Andreas">
                             <div class="card game-card h-100">
                                 <img src="game-assets/GTA San Andreas (PS2).jpg" class="card-img-top" alt="GTA San Andreas">
@@ -633,7 +622,7 @@
                             </div>
                         </div>
 
-                        <!-- GTA V -->
+                        
                         <div class="col-lg-4 col-md-6 game-card-wrapper" data-genre="action open-world" data-console="ps3 ps4 ps5 xbox pc" data-name="Grand Theft Auto V">
                             <div class="card game-card h-100">
                                 <img src="game-assets/Grand Theft Auto V (PS3).jpg" class="card-img-top" alt="GTA V">
@@ -657,7 +646,7 @@
                         </div>
                     </div>
 
-                    <!-- No Results Message -->
+                    
                     <div id="noResults" class="text-center mt-5" style="display: none;">
                         <i class="fas fa-search fa-3x text-muted mb-3"></i>
                         <h4 class="text-muted">No games found</h4>
@@ -668,7 +657,7 @@
         </div>
     </section>
 
-    <!-- Bootstrap JS Bundle -->
+    
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="games.js"></script>
 </body>
