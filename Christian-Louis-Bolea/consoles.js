@@ -82,3 +82,20 @@ backButton.onclick = function(){
 }
 
 updateTheme();
+
+const magneticElements = document.querySelectorAll('.magnetic');
+
+magneticElements.forEach(el => {
+    el.addEventListener('mousemove', (e) => {
+        const pos = el.getBoundingClientRect();
+        const x = e.pageX - pos.left - pos.width / 2;
+        const y = e.pageY - pos.top - pos.height / 2;
+        
+        el.style.transform = `translate(${x * 0.3}px, ${y * 0.5}px)`;
+        el.style.display = 'inline-block';
+    });
+
+    el.addEventListener('mouseout', () => {
+        el.style.transform = 'translate(0px, 0px)';
+    });
+});

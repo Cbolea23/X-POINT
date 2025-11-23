@@ -41,27 +41,46 @@ body{
 }
 
 .navbar {
-    padding: 0 5%; 
-    height: 50px;
-    background: none !important;
-    box-sizing: border-box;
-    flex-shrink: 0;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    border: none !important;
+    padding-top: 30px;
+    padding-bottom: 20px;
 }
-.navbar-brand{
+
+.navbar-brand {
+    font-family: 'Play', sans-serif;
     font-weight: bold;
-    color: #555; 
-    font-size: 1.5rem; 
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(0,0,0,0.5);
 }
-.navbar-nav .nav-link{
-    text-decoration: none;
-    color: #555;
+
+.navbar-nav .nav-link {
+    font-family: 'Play', sans-serif;
     font-weight: 500;
-    transition: color 0.5s ease;
-    font-size: 1.1rem; 
-    margin-left: 30px;
+    font-size: 1.1rem;
+    margin-left: 20px; /* Changed from 30px to 20px to match Home Page */
+    position: relative;
+    transition: color 0.3s ease;
+    text-shadow: 0 0 10px rgba(0,0,0,0.5);
+    color: rgba(255, 255, 255, 0.8);
 }
+
+.navbar-nav .nav-link:hover {
+    color: #fff;
+}
+
 .navbar-nav .nav-link.active {
-    color: #555 !important; 
+    color: #fff !important;
+    text-shadow: 0 0 15px rgba(105, 62, 255, 0.8);
+}
+
+.navbar-toggler {
+    border-color: rgba(255,255,255,0.5);
+}
+.navbar-toggler-icon {
+    filter: invert(1);
 }
 
 .carousel{
